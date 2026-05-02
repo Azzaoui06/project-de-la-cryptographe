@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Cryptographie</title>
+
+<style>
+body {background:#0f172a;color:white;font-family:Arial;}
+.app {width:700px;margin:30px auto;}
+.box {background:#111827;padding:20px;border-radius:15px;}
+input,textarea,select {width:100%;padding:10px;margin-top:5px;}
+.buttons {margin-top:15px;display:flex;gap:10px;}
+button {flex:1;padding:10px;background:#38bdf8;border:none;}
+.result {margin-top:20px;background:#020617;padding:10px;}
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<form method="POST" class="box">
+
+<label>Méthode</label>
+<select name="methode">
+<option value="cesar">César</option>
+<option value="vigenere">Vigenère</option>
+<option value="hill">Hill</option>
+<option value="rsa">RSA</option>
+</select>
+
+<label>Message</label>
+<textarea name="message"></textarea>
+
+<label>Clé</label>
+<input type="text" name="cle">
+
+<label>Matrice Hill</label>
+<input type="number" name="a" placeholder="a">
+<input type="number" name="b" placeholder="b">
+<input type="number" name="c" placeholder="c">
+<input type="number" name="d" placeholder="d">
+
+<label>p</label>
+<input type="number" name="p">
+<label>q</label>
+<input type="number" name="q">
+<label>e</label>
+<input type="number" name="e">
+
+<div class="buttons">
+<button name="action" value="chiffrer">Chiffrer</button>
+<button name="action" value="dechiffrer">Déchiffrer</button>
+</div>
+
+</form>
+
+<div class="result">
+<h3>Résultat</h3>
+{{ resultat }}
+<br><br>
+<b>Méthode utilisée:</b> {{ methode }}
+</div>
+
+</div>
+
+</body>
+</html>
